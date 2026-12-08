@@ -7,20 +7,14 @@ from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_openai import OpenAIEmbeddings
 
-
 from dotenv import load_dotenv
-
-MODEL = "gpt-4.1-nano"
 
 DB_NAME = str(Path(__file__).parent.parent / "vector_db")
 KNOWLEDGE_BASE = str(Path(__file__).parent.parent / "knowledge-base")
 
-# embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
+embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
 
 load_dotenv(override=True)
-
-embeddings = OpenAIEmbeddings(model="text-embedding-3-large")
-
 
 def fetch_documents():
     folders = glob.glob(str(Path(KNOWLEDGE_BASE) / "*"))
@@ -36,12 +30,10 @@ def fetch_documents():
             documents.append(doc)
     return documents
 
-
 def create_chunks(documents):
     text_splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=200)
     chunks = text_splitter.split_documents(documents)
     return chunks
-
 
 def create_embeddings(chunks):
     if os.path.exists(DB_NAME):
@@ -58,7 +50,6 @@ def create_embeddings(chunks):
     dimensions = len(sample_embedding)
     print(f"There are {count:,} vectors with {dimensions:,} dimensions in the vector store")
     return vectorstore
-
 
 if __name__ == "__main__":
     documents = fetch_documents()

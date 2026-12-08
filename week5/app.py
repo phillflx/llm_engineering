@@ -5,14 +5,12 @@ from implementation.answer import answer_question
 
 load_dotenv(override=True)
 
-
 def format_context(context):
     result = "<h2 style='color: #ff7800;'>Relevant Context</h2>\n\n"
     for doc in context:
         result += f"<span style='color: #ff7800;'>Source: {doc.metadata['source']}</span>\n\n"
         result += doc.page_content + "\n\n"
     return result
-
 
 def chat(history):
     last_message = history[-1]["content"]
@@ -25,7 +23,6 @@ def simple_chat(message, history):
     prior = history
     answer, context = answer_question(message, prior)
     return answer
-
 
 def main():
     run_simple_chat = input("Do you want to run the simple chat interface? (y/n): ").strip().lower() == "y"
@@ -64,7 +61,6 @@ def main():
         ).then(chat, inputs=chatbot, outputs=[chatbot, context_markdown])
 
     ui.launch(inbrowser=True)
-
 
 if __name__ == "__main__":
     main()
